@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="id"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Edit Produk | API Client</title><link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet"><style>body{background:#f4f6fb}.form-card{border:0;border-radius:20px;box-shadow:0 12px 35px rgba(25,40,75,.08)}.topbar{background:#111a2e}.btn-primary{background:#465bd8;border-color:#465bd8}</style></head>
+<body><nav class="navbar navbar-dark topbar py-3"><div class="container"><a class="navbar-brand fw-bold" href="<?php echo e(route('client.products.index')); ?>">REKAYASA WEB / API CLIENT</a></div></nav>
+<main class="container py-5" style="max-width:850px"><div class="mb-4"><div class="text-primary small fw-bold">REST API · PUT</div><h1 class="h2 fw-bold">Edit Produk</h1><p class="text-secondary">Perubahan akan dikirim ke endpoint API.</p></div>
+<?php if(session('error')): ?><div class="alert alert-danger"><?php echo e(session('error')); ?></div><?php endif; ?>
+<?php if($errors->has('api')): ?><div class="alert alert-danger"><?php echo e($errors->first('api')); ?></div><?php endif; ?>
+<?php if($errors->any()): ?><div class="alert alert-danger"><strong>Periksa kembali input:</strong><ul class="mb-0 mt-2"><?php $__currentLoopData = $errors->all(); $__env->addLoop($__currentLoopData); foreach($__currentLoopData as $error): $__env->incrementLoopIndices(); $loop = $__env->getLastLoop(); ?><li><?php echo e($error); ?></li><?php endforeach; $__env->popLoop(); $loop = $__env->getLastLoop(); ?></ul></div><?php endif; ?>
+<div class="card form-card"><div class="card-body p-4 p-lg-5"><form action="<?php echo e(route('client.products.update', $product['id'])); ?>" method="POST" enctype="multipart/form-data"><?php echo csrf_field(); ?> <?php echo method_field('PUT'); ?>
+<div class="mb-3"><label class="form-label fw-semibold">Nama Produk</label><input name="name" value="<?php echo e(old('name', $product['name'] ?? '')); ?>" class="form-control form-control-lg" required maxlength="255"></div>
+<div class="mb-3"><label class="form-label fw-semibold">Deskripsi</label><textarea name="description" rows="4" class="form-control"><?php echo e(old('description', $product['description'] ?? '')); ?></textarea></div>
+<div class="row"><div class="col-md-6 mb-3"><label class="form-label fw-semibold">Harga (Rp)</label><input type="number" name="price" min="0" step="0.01" value="<?php echo e(old('price', $product['price'] ?? 0)); ?>" class="form-control form-control-lg" required></div><div class="col-md-6 mb-3"><label class="form-label fw-semibold">Stok</label><input type="number" name="stock" min="0" step="1" value="<?php echo e(old('stock', $product['stock'] ?? 0)); ?>" class="form-control form-control-lg" required></div></div>
+<div class="mb-3"><label class="form-label fw-semibold">Gambar Saat Ini</label><div><?php if(!empty($product['image_url'])): ?><img src="<?php echo e($product['image_url']); ?>" alt="<?php echo e($product['name']); ?>" style="width:130px;height:110px;object-fit:contain;border:1px solid #ddd;border-radius:8px;padding:5px"><?php else: ?><span class="text-secondary">Belum ada gambar.</span><?php endif; ?></div></div>
+<div class="mb-3"><label class="form-label fw-semibold">Ganti Gambar Produk</label><input type="file" name="image" accept="image/jpeg,image/png,image/jpg" class="form-control"><?php $__errorArgs = ['image'];
+$__bag = $errors->getBag($__errorArgs[1] ?? 'default');
+if ($__bag->has($__errorArgs[0])) :
+if (isset($message)) { $__messageOriginal = $message; }
+$message = $__bag->first($__errorArgs[0]); ?><div class="text-danger small mt-1"><?php echo e($message); ?></div><?php unset($message);
+if (isset($__messageOriginal)) { $message = $__messageOriginal; }
+endif;
+unset($__errorArgs, $__bag); ?><small class="text-secondary">Kosongkan jika tidak ingin mengganti gambar. Maksimal 2 MB.</small></div>
+<div class="d-flex gap-2 mt-3"><button class="btn btn-primary btn-lg px-4" type="submit">Update ke API</button><a href="<?php echo e(route('client.products.index')); ?>" class="btn btn-light btn-lg">Batal</a></div></form></div></div></main></body></html>
+<?php /**PATH C:\laragon\www\rekweb_251011700555\resources\views\products_client\edit.blade.php ENDPATH**/ ?>
